@@ -15,7 +15,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Show toolchain
@@ -33,7 +33,7 @@ jobs:
         run: |
           app="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/NexusVoiceLab.app"
           test -x "$app/NexusVoiceLab"
-          lipo -verify_arch arm64 "$app/NexusVoiceLab"
+          lipo "$app/NexusVoiceLab" -verify_arch arm64
           version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist")
           if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
             echo "::error::Release tag must match the app version v$version"
@@ -44,7 +44,7 @@ jobs:
           (cd "$RUNNER_TEMP/package" && zip -q -r -y "$GITHUB_WORKSPACE/dist/NexusVoiceLab-unsigned.ipa" Payload)
           git archive --format=zip --prefix=NexusVoiceLab/ --output=dist/NexusVoiceLab-source.zip HEAD
           (cd dist && shasum -a 256 *.ipa *.zip > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: NexusVoiceLab-build
           path: dist/
@@ -57,7 +57,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: NexusVoiceLab-build
           path: dist
