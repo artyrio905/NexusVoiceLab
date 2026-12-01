@@ -1,0 +1,188 @@
+// !$*UTF8*$!
+{
+"archiveVersion" = "1";
+"classes" = {
+};
+"objectVersion" = "56";
+"objects" = {
+"00000000000000000000000A" = {
+"isa" = "PBXFileReference";
+"path" = "App/LabApp.swift";
+"lastKnownFileType" = "sourcecode.swift";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000B" = {
+"isa" = "PBXFileReference";
+"path" = "App/Experiment.swift";
+"lastKnownFileType" = "sourcecode.swift";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000C" = {
+"isa" = "PBXFileReference";
+"path" = "App/Probe.cpp";
+"lastKnownFileType" = "sourcecode.cpp.cpp";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000D" = {
+"isa" = "PBXFileReference";
+"path" = "Vendor/ggwave/src/ggwave.cpp";
+"lastKnownFileType" = "sourcecode.cpp.cpp";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000E" = {
+"isa" = "PBXFileReference";
+"path" = "App/Probe.h";
+"lastKnownFileType" = "sourcecode.c.h";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000F" = {
+"isa" = "PBXFileReference";
+"path" = "App/Info.plist";
+"lastKnownFileType" = "text.plist.xml";
+"sourceTree" = "<group>";
+};
+"000000000000000000000014" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000000A";
+};
+"000000000000000000000015" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000000B";
+};
+"000000000000000000000016" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000000C";
+};
+"000000000000000000000017" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000000D";
+};
+"00000000000000000000001E" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.application";
+"path" = "NexusVoiceLab.app";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"00000000000000000000001F" = {
+"isa" = "PBXGroup";
+"children" = ("00000000000000000000001E");
+"name" = "Products";
+"sourceTree" = "<group>";
+};
+"000000000000000000000020" = {
+"isa" = "PBXGroup";
+"children" = ("00000000000000000000000A", "00000000000000000000000B", "00000000000000000000000C", "00000000000000000000000D", "00000000000000000000000E", "00000000000000000000000F", "00000000000000000000001F");
+"sourceTree" = "<group>";
+};
+"000000000000000000000021" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ("000000000000000000000014", "000000000000000000000015", "000000000000000000000016", "000000000000000000000017");
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"000000000000000000000022" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = "2147483647";
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = "0";
+};
+"000000000000000000000028" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"SDKROOT" = "iphoneos";
+"IPHONEOS_DEPLOYMENT_TARGET" = "26.0";
+"SWIFT_VERSION" = "6.0";
+"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
+"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+"CLANG_ENABLE_MODULES" = "YES";
+"GCC_PREPROCESSOR_DEFINITIONS" = ("$(inherited)", "GGWAVE_DISABLE_LOG=1");
+};
+};
+"000000000000000000000029" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"SDKROOT" = "iphoneos";
+"IPHONEOS_DEPLOYMENT_TARGET" = "26.0";
+"SWIFT_VERSION" = "6.0";
+"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
+"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+"CLANG_ENABLE_MODULES" = "YES";
+"GCC_PREPROCESSOR_DEFINITIONS" = ("$(inherited)", "GGWAVE_DISABLE_LOG=1");
+};
+};
+"00000000000000000000002A" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("000000000000000000000028", "000000000000000000000029");
+"defaultConfigurationIsVisible" = "0";
+"defaultConfigurationName" = "Release";
+};
+"00000000000000000000002B" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"PRODUCT_NAME" = "NexusVoiceLab";
+"PRODUCT_BUNDLE_IDENTIFIER" = "org.example.nexus.voicelab";
+"CODE_SIGN_STYLE" = "Automatic";
+"TARGETED_DEVICE_FAMILY" = "1";
+"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+"SUPPORTS_MACCATALYST" = "NO";
+"INFOPLIST_FILE" = "App/Info.plist";
+"HEADER_SEARCH_PATHS" = ("$(inherited)", "$(SRCROOT)/Vendor/ggwave/include");
+"SWIFT_OBJC_BRIDGING_HEADER" = "App/Probe.h";
+"OTHER_LDFLAGS" = ("$(inherited)", "-lc++");
+};
+};
+"00000000000000000000002C" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"PRODUCT_NAME" = "NexusVoiceLab";
+"PRODUCT_BUNDLE_IDENTIFIER" = "org.example.nexus.voicelab";
+"CODE_SIGN_STYLE" = "Automatic";
+"TARGETED_DEVICE_FAMILY" = "1";
+"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+"SUPPORTS_MACCATALYST" = "NO";
+"INFOPLIST_FILE" = "App/Info.plist";
+"HEADER_SEARCH_PATHS" = ("$(inherited)", "$(SRCROOT)/Vendor/ggwave/include");
+"SWIFT_OBJC_BRIDGING_HEADER" = "App/Probe.h";
+"OTHER_LDFLAGS" = ("$(inherited)", "-lc++");
+};
+};
+"00000000000000000000002D" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("00000000000000000000002B", "00000000000000000000002C");
+"defaultConfigurationIsVisible" = "0";
+"defaultConfigurationName" = "Release";
+};
+"000000000000000000000032" = {
+"isa" = "PBXNativeTarget";
+"buildConfigurationList" = "00000000000000000000002D";
+"buildPhases" = ("000000000000000000000021", "000000000000000000000022");
+"buildRules" = ();
+"dependencies" = ();
+"name" = "NexusVoiceLab";
+"productName" = "NexusVoiceLab";
+"productReference" = "00000000000000000000001E";
+"productType" = "com.apple.product-type.application";
+};
+"000000000000000000000033" = {
+"isa" = "PBXProject";
+"attributes" = {
+"LastUpgradeCheck" = "2600";
+};
+"buildConfigurationList" = "00000000000000000000002A";
+"compatibilityVersion" = "Xcode 14.0";
+"developmentRegion" = "ru";
+"hasScannedForEncodings" = "0";
+"knownRegions" = ("ru", "en", "Base");
+"mainGroup" = "000000000000000000000020";
+"productRefGroup" = "00000000000000000000001F";
+"projectDirPath" = "";
+"projectRoot" = "";
+"targets" = ("000000000000000000000032");
+};
+};
+"rootObject" = "000000000000000000000033";
+}

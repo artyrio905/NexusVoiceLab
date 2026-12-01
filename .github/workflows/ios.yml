@@ -1,0 +1,71 @@
+name: iOS build and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Test all six modem profiles
+        run: |
+          c++ -std=c++17 -O2 -DGGWAVE_DISABLE_LOG -IVendor/ggwave/include App/Probe.cpp Vendor/ggwave/src/ggwave.cpp Tools/check.cpp -o "$RUNNER_TEMP/nexus-check"
+          "$RUNNER_TEMP/nexus-check"
+      - name: Compile for iPhone
+        run: |
+          xcodebuild -project NexusVoiceLab.xcodeproj -scheme NexusVoiceLab -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        run: |
+          app="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/NexusVoiceLab.app"
+          test -x "$app/NexusVoiceLab"
+          lipo -verify_arch arm64 "$app/NexusVoiceLab"
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist")
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Release tag must match the app version v$version"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/package/Payload" dist
+          ditto "$app" "$RUNNER_TEMP/package/Payload/NexusVoiceLab.app"
+          (cd "$RUNNER_TEMP/package" && zip -q -r -y "$GITHUB_WORKSPACE/dist/NexusVoiceLab-unsigned.ipa" Payload)
+          git archive --format=zip --prefix=NexusVoiceLab/ --output=dist/NexusVoiceLab-source.zip HEAD
+          (cd dist && shasum -a 256 *.ipa *.zip > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusVoiceLab-build
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NexusVoiceLab-build
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$TAG" dist/* --verify-tag --title "Nexus Voice Lab $TAG" --notes "Исследовательская сборка для iPhone с iOS 26+. В комплекте исходники, контрольные суммы и IPA без подписи. Для установки IPA требуется собственная подпись и профиль. Инструкция по установке и испытаниям находится в README."
